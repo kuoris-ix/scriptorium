@@ -166,7 +166,8 @@ uv run scriptorium run data/ocr-trial -e paddleocr
 Git が要る（uv が GitHub のリポジトリから取ってくる）。版は 1.2.3 に固定してある（1.3.0 以降は、配布の設定から
 `pdf_output_utils` などが抜けていて、入れたコマンドが `ModuleNotFoundError` で止まる）。NDLOCR-Lite は自分の依存の
 版を固定している。そのうち脆弱性の知られたものは、worker が直った版に上げている（`pyproject.toml` の
-`override-dependencies`）。
+`override-dependencies`）。そのため、この環境の `ndlocr-lite` コマンドを直接使っても、文字の層を付けた PDF は
+書き出せない（pypdf 7 で動かない書き方をしている）。scriptorium はこの機能を使わない。
 
 ```bash
 uv sync --project workers/ndlocr_lite

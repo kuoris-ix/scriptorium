@@ -185,7 +185,8 @@ Git is needed (uv fetches it from its GitHub repository). The version is pinned 
 1.3.0 on, `pdf_output_utils` and others are missing from the package, and the installed command
 stops with `ModuleNotFoundError`). NDLOCR-Lite pins its own dependencies to exact versions; the
 worker raises those with known vulnerabilities to fixed versions (`override-dependencies` in its
-`pyproject.toml`).
+`pyproject.toml`). So the `ndlocr-lite` command of this environment, if you run it yourself, can't
+write a PDF with a text layer (it relies on what pypdf 7 removed); scriptorium doesn't use that.
 
 ```bash
 uv sync --project workers/ndlocr_lite

@@ -11,15 +11,17 @@ dependencies = ["ndlocr-lite @ git+https://github.com/ndl-lab/ndlocr-lite@1.2.3"
 [tool.uv]
 package = false
 # NDLOCR-Lite pins its dependencies to exact versions, some with known vulnerabilities
-# fixed since: these take the fixed versions instead (within the same major version, but
-# Pillow: its fixes came in 13 only).
+# fixed since: these take the fixed versions instead (within the same major version, but for
+# Pillow and pypdf: their fixes came in 13 and 7 only).
 # The worker loads Pillow, lxml and protobuf (through ONNX Runtime); pypdf (PDF output)
 # and oauthlib (through flet, its GUI) aren't loaded, but are raised all the same.
+# With pypdf 7 the `ndlocr-lite` command can't write its PDF with a text layer (it merges
+# pages in a way pypdf 7 removed); the worker doesn't use that.
 override-dependencies = [
     "pillow>=13.0.0,<14",
     "lxml>=6.1.0,<7",
     "protobuf>=6.33.5,<7",
-    "pypdf>=6.21.2,<7",
+    "pypdf>=7.2.0,<8",
     "oauthlib>=4.0.0,<5",
     # Not for a vulnerability: its PyYAML 6.0.1 has wheels for Python 3.11 and 3.12 only,
     # so on 3.13 (which uv picks) it's built from source, and that needs a C compiler
