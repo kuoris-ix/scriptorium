@@ -512,8 +512,8 @@ myapp ocr diff-engines data/scan -e yomitoku -e paddleocr
   `paddlepaddle-gpu` の行を消し、`paddlepaddle` の条件を外す
 - **NDLOCR-Lite の依存**: NDLOCR-Lite は依存の版をすべて固定していて（`requirements.txt`）、脆弱性の直った版に
   上がらない。worker の `pyproject.toml` の `override-dependencies` で、そのうち脆弱性の知られたもの（Pillow・lxml・
-  protobuf・pypdf・oauthlib）を、同じメジャー版の直った版に上げる。読んだ結果が変わらないことは、架空の書類 64 ページで
-  確かめた（読んだ文字・位置・確からしさが同じ）
+  protobuf・pypdf・oauthlib）を、直った版に上げる（同じメジャー版の中で。ただし Pillow と pypdf は、直った版が
+  13 と 7 にしかない）。読んだ結果が変わらないことは、架空の書類 64 ページで確かめた（読んだ文字・位置・確からしさが同じ）
   - Windows の `paddlepaddle-gpu` は CUDA の部品（cuDNN・cuBLAS など）を含まず、名前で（PATH から）読み込む。
     別に入れた CUDA は cuDNN がなかったり版が古かったりするので、NVIDIA が
     PyPI で配る部品（`nvidia-cudnn-cu12` など）を worker の環境に入れ、worker が起動時にその場所を PATH の先頭に足す
