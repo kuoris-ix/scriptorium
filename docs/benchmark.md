@@ -2,7 +2,7 @@
 
 English | [日本語](benchmark.ja.md)
 
-> The English version is in preparation; the Japanese version is complete.
+> This page is a summary; the full document is the Japanese version.
 
 How the engines are compared on fictional documents: the documents and the ways they're
 degraded (resolution, slant, turned pages, JPEG, noise, blur, shadows, photos), how what an

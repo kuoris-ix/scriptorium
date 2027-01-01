@@ -4,7 +4,7 @@ English | [日本語](spec.ja.md)
 
 The parts of scriptorium (`src/scriptorium`, `workers/`) that, **if changed, have what was read
 before read again, or stop older workers from being talked with**. The thinking behind the
-design is in `design.md` (in Japanese for now), how to use it in the README. What's written here is
+design is in `design.md` (in Japanese), how to use it in the README. What's written here is
 how the code behaves now; where they differ, the code is right (and this document is fixed).
 
 A change to anything described here follows the rules of §5.

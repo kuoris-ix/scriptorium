@@ -79,7 +79,7 @@ uv run scriptorium score-engines data/ocr-trial --orient tesseract --preprocess 
 ```
 
 `-e all` は、この OS で動き、環境を作ってあるエンジンだけを使う（ほかは理由を表示して飛ばす）。`--markdown` の表は、
-そのまま結果の文書（`docs/benchmark-results.ja.md`。英訳ができたら英語版にも）に貼れる。
+そのまま結果の文書（`docs/benchmark-results.ja.md`）に貼れる。
 
 ### 1 つずつ試す
 

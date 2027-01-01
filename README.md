@@ -22,7 +22,7 @@ engines, the same commands run on their own as `scriptorium`.
   on, a diff of what engines read differently on real documents (which have no truth), and the
   engines' results on Windows, macOS and Linux (`docs/benchmark-results.md`).
 
-Status: 0.x. The commands' help and most of `docs/` are in Japanese for now.
+Status: 0.x. The commands' help and most of `docs/` are in Japanese.
 
 ## Requirements
 
@@ -158,7 +158,7 @@ The tests use a fake worker that returns set results instead of a real engine, a
 documents made with made-up values; no engine is needed. See
 [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change, `docs/spec.md` for the protocol and
 the store's format, and `docs/design.md` and `docs/benchmark-results.md` for the design and the
-engines' benchmarks (in Japanese for now).
+engines' benchmarks (in Japanese).
 
 ## License
 
