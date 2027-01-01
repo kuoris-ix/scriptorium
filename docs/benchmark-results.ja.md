@@ -880,7 +880,7 @@ uv run scriptorium score-engines data/ocr-long -e yomitoku-lite -e paddleocr --o
 
 ### CPU の使い方とメモリ
 
-`ocr run` は、エンジンを 1 つずつ、ページを 1 枚ずつ読む。CPU をどれだけ使うかは、エンジンが中で並列にするかで決まる。
+この計測の時点の `ocr run` は、エンジンを 1 つずつ、ページを 1 枚ずつ読んだ（複数の worker で読む `--jobs` はまだなかった）。CPU をどれだけ使うかは、エンジンが中で並列にするかで決まる。
 worker のプロセスの CPU 使用率（100% がコア 1 つ分）を 15 秒ごとに記録した:
 
 | エンジン | CPU 使用率 | 主に動く所 |
@@ -1026,7 +1026,7 @@ phys_footprint を `footprint -p <pid>` で 20 秒ごとに記録した。
 | エンジン | Tesseract 5.3.4（Ubuntu のパッケージ、`jpn+eng`、psm 3）、NDLOCR-Lite 1.0.0（onnxruntime 1.26.0） |
 | 書類 | `ocr make-samples --count 1 --seed 1`（64 ページ、フォントは Noto Sans CJK）と、その請求書・明細の 300dpi・600dpi の画像を交互に 10 ページ並べた、画像だけの PDF（A4、JPEG） |
 | 設定 | 既定（300〜600dpi）。向きの判定・前処理はなし |
-| 測り方 | `ocr run` の関数（`runner.run` の中）に時計を付け、ページごとに、描く（pdfium・PIL）・PNG に保存・worker が読む（答えが返るまで）を分けた。worker を複数にするのは `ocr run` にまだないので、同じ `Worker` を N 個起動して（起動の時間は含めない）、描いておいた 20 ページ（300dpi の PDF の 10 ページ × 2）を分け合わせた |
+| 測り方 | `ocr run` の関数（`runner.run` の中）に時計を付け、ページごとに、描く（pdfium・PIL）・PNG に保存・worker が読む（答えが返るまで）を分けた。worker を複数にするのは、このときの `ocr run` にはまだなかったので、同じ `Worker` を N 個起動して（起動の時間は含めない）、描いておいた 20 ページ（300dpi の PDF の 10 ページ × 2）を分け合わせた |
 
 ### 描くのと読むの割合（1 ページの中央値）
 
@@ -1583,8 +1583,8 @@ vCPU は仮想マシンの論理スレッドで、ホストの物理コアとは
 
 `ocr check-engines` は、Tesseract・NDLOCR-Lite・yomitoku・yomitoku-lite・PaddleOCR のすべてで動いた（サンプル 1 枚の金額は、
 yomitoku・yomitoku-lite・PaddleOCR が 12 個すべて、NDLOCR-Lite が 11 個、Tesseract が 10 個）。Apple Vision と Windows の OCR は、
-「macOS のみ」「Windows のみ」と理由が出て、飛ばされた。`workers/paddleocr` の `paddlepaddle-gpu` は、CPU だけの Linux でも
-そのまま入って動いた。
+「macOS のみ」「Windows のみ」と理由が出て、飛ばされた。`workers/paddleocr` は、CPU だけの Linux でも
+そのまま入って動いた（Linux で入るのは `paddlepaddle`）。
 
 起動の時間（モデルを読み込むまで）は、yomitoku 62.0 秒、PaddleOCR 27.3 秒、yomitoku-lite 20.1 秒、NDLOCR-Lite 5.7 秒、
 Tesseract 0.1 秒。
