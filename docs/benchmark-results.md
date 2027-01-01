@@ -2,7 +2,7 @@
 
 English | [日本語](benchmark-results.ja.md)
 
-> The English version is in preparation; the Japanese version is complete. Its tables are
+> This page is a summary; the full document is the Japanese version. Its tables are
 > mostly numbers, readable as they are.
 
 What the engines read from fictional documents, following the method in `benchmark.md`: Tesseract

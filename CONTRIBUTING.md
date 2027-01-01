@@ -25,8 +25,14 @@ anyway.
 The README and every document in `docs/` come in two languages, `<name>.md` in English and
 `<name>.ja.md` in Japanese, each starting with links to switch between them, and the two are kept saying the same: a
 change changes both, in the same pull request (reviewers check it). Where the English one isn't
-written yet (most of `docs/`), `<name>.md` says it's in preparation and what the document
+written (most of `docs/`), `<name>.md` is a summary: it says so, and what the document
 covers; links in English documents point to it all the same.
+
+## What's left to do
+
+What isn't built yet, what we'd like to do, and what's still to be checked are kept in GitHub
+Issues, not in the README or `docs/`. The documents say how scriptorium works now, and why
+it's built so; a measurement says what it didn't measure, but not what will be measured next.
 
 ## Pull requests
 

@@ -2,7 +2,7 @@
 
 English | [日本語](design.ja.md)
 
-> The English version is in preparation; the Japanese version is complete.
+> This page is a summary; the full document is the Japanese version.
 
 How scriptorium is built, and why: how pages become images (resolution, rotation, which pages
 are read, cutting apart several documents scanned at once, joining a sheet scanned in two

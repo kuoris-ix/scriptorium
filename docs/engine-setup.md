@@ -90,7 +90,7 @@ uv run scriptorium score-engines data/ocr-trial --orient tesseract --preprocess 
 
 `-e all` uses only the engines that run on this system and whose environment is made (the
 others are skipped, with why). The `--markdown` table can be pasted as it is
-into the results (`docs/benchmark-results.ja.md`, and the English one once it's translated).
+into the results (`docs/benchmark-results.ja.md`).
 
 ### One at a time
 
