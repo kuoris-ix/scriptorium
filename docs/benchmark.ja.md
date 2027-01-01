@@ -24,7 +24,7 @@
 | エンジン | Mac | Windows | Linux |
 |---|---|---|---|
 | yomitoku | CPU・MPS | CUDA・CPU | CPU |
-| yomitoku（`--lite`） | CPU | CPU | CPU |
+| yomitoku-lite | CPU | CPU | CPU |
 | PaddleOCR（PP-OCRv6） | CPU | CUDA・CPU | CPU |
 | NDLOCR-Lite | CPU | CPU | CPU |
 | Apple Vision（ocrmac） | ○ | — | — |

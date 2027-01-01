@@ -125,8 +125,9 @@ JOBS = typer.Option(
     None,
     "--jobs",
     metavar="N|auto",
-    help="同時に読む worker の数。auto は、複数で速くなるエンジン（tesseract・windows-ocr）だけ"
-    "コア数とメモリに合わせて増やす。省略すると {settings}JOBS（なければ auto）",
+    help="同時に読む worker の数。auto は、複数で速くなるエンジン"
+    "（tesseract・windows-ocr・apple-vision）だけコア数とメモリに合わせて増やす。"
+    "省略すると {settings}JOBS（なければ auto）",
     show_default=False,
 )
 
